@@ -277,7 +277,7 @@
         <div class="outlet-grid">${outlets.map(outletCard).join('')}</div>
       </div>
 
-      ${budget.length ? `<div class="section-title pad"><h3>💸 ${t('budget')}</h3></div><div class="h-scroll">${budget.slice(0, 14).map(miniCard).join('')}</div>` : ''}
+      ${budget.length ? `<div class="section-title pad"><h3>💸 ${t('budget')}</h3></div><div class="h-scroll">${budget.slice(0, 10).map(miniCard).join('')}</div>` : ''}
       ${cat === 'all' || cat === 'salads' ? `<div class="section-title pad"><h3>🥗 ${t('healthy')}</h3></div><div class="h-scroll">${healthy.map(miniCard).join('')}</div>` : ''}
 
       <div class="footer-note">© ${new Date().getFullYear()} ${t('appName')}</div>
@@ -486,7 +486,6 @@
           <button class="list-item" data-act="go" data-to="#/orders"><span class="li-ico" style="background:var(--yellow-soft)">🧾</span><span class="grow">${t('orders')}</span><span class="flip muted">›</span></button>
           <button class="list-item" data-act="about"><span class="li-ico" style="background:var(--accent-soft)">ℹ️</span><span class="grow">${t('about')}<small>${t('aboutSub')}</small></span><span class="flip muted">›</span></button>
         </div>
-        <div class="list"><div class="center muted" style="padding:14px 0 0;font-size:12px">${t('partners')}</div><div class="about-logos" style="flex-direction:row;justify-content:center;flex-wrap:wrap">${logos(30)}</div></div>
         <button class="btn ${u.guest ? 'btn-primary' : 'btn-danger'} mt" data-act="logout">${u.guest ? '🔑 ' + t('login') : '🚪 ' + t('logout')}</button>
         <div class="footer-note">v1.0 · ${t('appName')}</div>
       </div>

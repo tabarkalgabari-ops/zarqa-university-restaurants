@@ -679,6 +679,16 @@ mark { background: var(--yellow-soft); color: inherit; border-radius: 4px; paddi
   .org-text small { font-size: 12px; }
   .pad { padding: 0 28px; }
   .chips, .h-scroll { padding-inline: 28px; }
+  .chips { flex-wrap: wrap; overflow: visible; gap: 10px; }
+  .chip { padding: 10px 16px; font-size: 13.5px; }
+  .chip:hover { border-color: var(--blue); }
+  .h-scroll {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(185px, 1fr));
+    gap: 14px;
+    overflow: visible;
+  }
+  .mini { flex: none; width: auto; }
 
   /* Show all 4 promo banners in a neat 4-column grid on laptop */
   .promos {
