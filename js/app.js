@@ -202,7 +202,7 @@
         <p class="sub">${t('loginSub')}</p>
         <div class="field" id="fId">
           <label for="sid">${t('studentId')}</label>
-          <input id="sid" inputmode="numeric" maxlength="8" autocomplete="username" placeholder="${t('studentIdPh')}">
+          <input id="sid" inputmode="numeric" maxlength="9" autocomplete="username" placeholder="${t('studentIdPh')}">
         </div>
         <div class="field" id="fPass">
           <div class="row"><label for="pw">${t('password')}</label><span style="cursor:pointer" data-act="eye">👁</span></div>
@@ -594,7 +594,7 @@
     theme: () => { state.theme = state.theme === 'dark' ? 'light' : 'dark'; save('theme'); applyPrefs(); render(); },
     eye: () => { const p = $('#pw'); p.type = p.type === 'password' ? 'text' : 'password'; },
     msg: (el) => toast(t(el.dataset.k)),
-    sso: () => { toast('🎓 SSO ✓'); login('20230001'); },
+    sso: () => { toast('🎓 SSO ✓'); login('202300001'); },
     guest: () => { state.user = { guest: true }; save('user'); go('#/home'); },
     peek: (el) => { if (!state.user) { state.user = { guest: true }; save('user'); } go('#/outlet/' + el.dataset.id); },
     homeCat: (el) => { state.homeCat = el.dataset.id; render(); },
@@ -669,7 +669,7 @@
       $('#loginForm').addEventListener('submit', (e) => {
         e.preventDefault();
         const id = $('#sid').value.trim(), pw = $('#pw').value;
-        const okId = /^\d{8}$/.test(id), okPw = pw.length >= 4;
+        const okId = /^\d{9}$/.test(id), okPw = pw.length >= 4;
         $('#fId').classList.toggle('err', !okId);
         $('#fPass').classList.toggle('err', !okPw);
         if (!okId) return toast(t('errId'));
