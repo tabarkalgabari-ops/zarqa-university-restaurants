@@ -108,7 +108,6 @@
         <span class="ico">${ic}</span>${t(k)}
         ${k === 'cart' && n ? `<span class="nav-badge">${n}</span>` : ''}
       </button>`).join('')}
-      <div class="nav-foot">${logos(20)}</div>
     </nav>`;
   }
 
@@ -215,7 +214,6 @@
         <p class="new-user">${t('newUser')} <a href="#" data-act="msg" data-k="createMsg">${t('createAcc')}</a> · <a href="#" data-act="guest">${t('guest')}</a></p>
       </form>
       <div class="secure-footer">
-        <div class="partners">${logos(20)}</div>
         ${t('secure')} <span class="lock">🔒</span>
       </div>
     </div>`;
@@ -282,7 +280,7 @@
       ${budget.length ? `<div class="section-title pad"><h3>💸 ${t('budget')}</h3></div><div class="h-scroll">${budget.slice(0, 14).map(miniCard).join('')}</div>` : ''}
       ${cat === 'all' || cat === 'salads' ? `<div class="section-title pad"><h3>🥗 ${t('healthy')}</h3></div><div class="h-scroll">${healthy.map(miniCard).join('')}</div>` : ''}
 
-      <div class="footer-note"><div class="partners">${logos(18)}</div>© ${new Date().getFullYear()} ${t('appName')}</div>
+      <div class="footer-note">© ${new Date().getFullYear()} ${t('appName')}</div>
     </div>
     ${cartBar()}${bottomNav('home')}`;
   }
