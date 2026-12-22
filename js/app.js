@@ -233,6 +233,21 @@
 
     return `${statusBar()}
     <div class="screen with-nav fade-in" id="scr">
+      <div class="org-banner" data-act="about" role="button" tabindex="0">
+        <div class="org-inner">
+          <div class="org-logos">
+            <img class="logo-light" src="assets/logos/gdg_light.png" alt="GDG on Campus Zarqa University">
+            <img class="logo-dark" src="assets/logos/gdg_dark.png" alt="GDG on Campus Zarqa University">
+            <span class="org-sep" aria-hidden="true"></span>
+            <img class="logo-light" src="assets/logos/linkup_light.png" alt="Link Up Conference">
+            <img class="logo-dark" src="assets/logos/linkup_dark.png" alt="Link Up Conference">
+          </div>
+          <div class="org-text">
+            <b>${t('orgHeader')}</b>
+            <small>${t('orgSub')}</small>
+          </div>
+        </div>
+      </div>
       <div class="top-bar">
         <div class="greet"><small>${t('welcome')} 👋 ${esc(name)}</small><b>${t('hungry')}</b></div>
         <div class="top-actions">
@@ -249,9 +264,8 @@
           <div><h4>${t('promo2t')}</h4><p>${t('promo2s')}</p></div><span class="tag">${t('promo2tag')}</span><span class="big">🥪</span></div>
         <div class="promo" style="background:linear-gradient(135deg,#FBBC04,#f29900)" data-act="go" data-to="#/outlet/fresh-salad">
           <div><h4>${t('promo3t')}</h4><p>${t('promo3s')}</p></div><span class="tag">${t('promo3tag')}</span><span class="big">🥗</span></div>
-        <div class="promo light" data-act="about">
-          <div class="partners" style="justify-content:flex-start;gap:12px">${logos(26)}</div>
-          <div><h4 style="font-size:15px;max-width:100%">${t('gdgTag')}</h4><p style="max-width:100%">${t('gdgDesc')}</p></div></div>
+        <div class="promo" style="background:linear-gradient(135deg,#EA4335,#c5221f)" data-act="go" data-to="#/outlet/orbit">
+          <div><h4>${t('promo4t')}</h4><p>${t('promo4s')}</p></div><span class="tag">${t('promo4tag')}</span><span class="big">🧋</span></div>
       </div>
       <div class="dots" id="dots"><span class="on"></span><span></span><span></span><span></span></div>
 
