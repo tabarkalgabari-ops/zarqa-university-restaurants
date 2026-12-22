@@ -98,11 +98,18 @@
       ['home', '🏠', '#/home'], ['search', '🔍', '#/search'], ['cart', '🛒', '#/cart'],
       ['orders', '🧾', '#/orders'], ['profile', '👤', '#/profile'],
     ];
-    return `<nav class="bottom-nav">${tabs.map(([k, ic, h]) => `
+    return `<nav class="bottom-nav">
+      <div class="nav-brand" data-act="go" data-to="#/home" role="button" tabindex="0">
+        <span class="uni-logo">🎓</span>
+        <div><b>${t('uni')}</b><small>${t('appName')}</small></div>
+      </div>
+      ${tabs.map(([k, ic, h]) => `
       <button class="nav-item ${active === k ? 'active' : ''}" data-act="go" data-to="${h}">
         <span class="ico">${ic}</span>${t(k)}
         ${k === 'cart' && n ? `<span class="nav-badge">${n}</span>` : ''}
-      </button>`).join('')}</nav>`;
+      </button>`).join('')}
+      <div class="nav-foot">${logos(20)}</div>
+    </nav>`;
   }
 
   const cartBar = (noNav) => {

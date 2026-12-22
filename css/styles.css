@@ -62,26 +62,17 @@ button { cursor: pointer; border: none; background: none; }
 img { display: block; max-width: 100%; }
 a { color: var(--accent); text-decoration: none; }
 
-/* ---------- phone frame (desktop) / full-screen (mobile) ---------- */
-.stage { min-height: 100dvh; display: flex; justify-content: center; align-items: center; }
+/* ---------- full-screen responsive layout (mobile + laptop/desktop) ---------- */
+.stage { min-height: 100dvh; display: flex; justify-content: center; align-items: stretch; }
 .phone {
   position: relative;
   width: 100%;
+  min-height: 100dvh;
   height: 100dvh;
   background: var(--bg);
   overflow: hidden;
   display: flex;
   flex-direction: column;
-}
-@media (min-width: 600px) {
-  .stage { padding: 24px; }
-  .phone {
-    width: 400px;
-    height: min(860px, calc(100dvh - 48px));
-    border-radius: 44px;
-    border: 12px solid #1a1a1a;
-    box-shadow: var(--shadow-lg);
-  }
 }
 
 .screen { flex: 1; overflow-y: auto; overflow-x: hidden; position: relative; scroll-behavior: smooth; }
@@ -101,7 +92,7 @@ a { color: var(--accent); text-decoration: none; }
 /* =========================================================
    LOGIN (based on the provided design)
    ========================================================= */
-.login { position: relative; height: 100%; overflow: hidden; display: flex; flex-direction: column; }
+.login { position: relative; height: 100%; overflow-y: auto; overflow-x: hidden; display: flex; flex-direction: column; }
 .login .bg-image {
   position: absolute; inset: 0;
   background:
@@ -326,6 +317,7 @@ a { color: var(--accent); text-decoration: none; }
 .nav-item .ico { font-size: 20px; width: 52px; height: 30px; border-radius: 999px; display: flex; align-items: center; justify-content: center; transition: .25s; filter: grayscale(1) opacity(.7); }
 .nav-item.active { color: var(--accent); font-weight: 600; }
 .nav-item.active .ico { background: var(--accent-soft); filter: none; }
+.nav-brand, .nav-foot { display: none; }
 .nav-badge { position: absolute; top: 0; inset-inline-end: 14px; min-width: 18px; height: 18px; border-radius: 99px; background: var(--red); color: #fff; font-size: 10px; font-weight: 700; display: flex; align-items: center; justify-content: center; padding: 0 4px; border: 2px solid var(--surface); }
 
 /* floating cart bar */
@@ -457,3 +449,215 @@ textarea.note:focus { border-color: var(--blue); }
 .row-between { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
 .result-count { font-size: 12.5px; color: var(--text-2); margin: 12px 0 8px; }
 mark { background: var(--yellow-soft); color: inherit; border-radius: 4px; padding: 0 2px; }
+
+/* =========================================================
+   LAPTOP / DESKTOP MODE (responsive full-screen layout)
+   ========================================================= */
+@media (min-width: 768px) {
+  .status-bar { display: none; }
+
+  /* clean subtle scrollbar on laptop */
+  .screen::-webkit-scrollbar { width: 8px; }
+  .screen::-webkit-scrollbar-thumb { background: var(--border); border-radius: 99px; }
+  .screen::-webkit-scrollbar-track { background: transparent; }
+
+  /* Login screen — spacious desktop hero with all 8 outlets visible */
+  .login { padding: 16px 24px 12px; justify-content: space-between; }
+  .login-top { padding: 4px 12px; max-width: 1280px; width: 100%; margin: 0 auto; }
+  .uni-header { padding: 4px 20px 10px; }
+  .uni-logo { width: 46px; height: 46px; font-size: 24px; }
+  .uni-name { font-size: 24px; }
+
+  .blob-red { width: 220px; height: 220px; top: -60px; right: -50px; }
+  .blob-yellow { width: 250px; height: 250px; top: 80px; left: -80px; }
+  .blob-blue { width: 320px; height: 320px; bottom: -100px; right: -70px; }
+  .blob-green { width: 180px; height: 180px; bottom: 80px; left: -50px; }
+
+  .login-card {
+    width: 100%;
+    max-width: 440px;
+    margin: auto;
+    padding: 32px 28px 26px;
+    border-radius: 28px;
+  }
+  .login-card h1 { font-size: 32px; }
+  .login-card .sub { font-size: 14px; margin-bottom: 20px; }
+
+  .float-icon {
+    width: 112px;
+    padding: 12px 8px;
+    border-radius: 20px;
+    font-size: 12px;
+  }
+  .float-icon .emoji { font-size: 30px; margin-bottom: 4px; }
+  .fi-1 { top: 15%; left: 5%; }
+  .fi-2 { top: 37%; left: 10%; }
+  .fi-3 { top: 59%; left: 5%; }
+  .fi-4 { top: 79%; left: 12%; bottom: auto; }
+  .fi-5 { top: 15%; right: 5%; }
+  .fi-6 { top: 37%; right: 10%; }
+  .fi-7 { top: 59%; right: 5%; }
+  .fi-8 { top: 79%; right: 12%; bottom: auto; }
+
+  .secure-footer { font-size: 12px; padding: 14px 0 6px; }
+  .partners img { height: 26px; }
+
+  /* Centered modal instead of full-width bottom sheet */
+  .sheet {
+    left: 50%;
+    right: auto;
+    top: 50%;
+    bottom: auto;
+    transform: translate(-50%, -50%);
+    width: min(480px, 92vw);
+    max-height: 88dvh;
+    border-radius: 28px;
+    padding: 20px 24px 24px;
+    box-shadow: var(--shadow-lg);
+    animation: modalIn .25s ease;
+  }
+  @keyframes modalIn {
+    from { opacity: 0; transform: translate(-50%, -46%) scale(.96); }
+    to   { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+  }
+  .sheet .grab { display: none; }
+
+  /* Tablet+ grids */
+  .outlet-grid { grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 16px; }
+  .outlet-cover { height: 120px; font-size: 50px; }
+  .outlet-body h4 { font-size: 15px; }
+
+  .menu-section { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .menu-section h3 { grid-column: 1 / -1; margin: 20px 0 4px; }
+  .menu-section .item { margin-bottom: 0; }
+
+  #results { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; align-items: start; }
+  #results .result-count, #results .empty { grid-column: 1 / -1; }
+  #results .item { margin-bottom: 0; }
+
+  .mini { flex: 0 0 180px; }
+  .mini .item-thumb { height: 100px; font-size: 46px; }
+
+  .cart-bar {
+    left: 50%;
+    right: auto;
+    transform: translateX(-50%);
+    width: min(440px, 90vw);
+    bottom: 24px;
+  }
+  .toast { bottom: 32px; }
+}
+
+@media (min-width: 960px) {
+  /* Sidebar navigation on laptop/desktop */
+  .bottom-nav {
+    top: 0;
+    bottom: 0;
+    left: auto;
+    right: auto;
+    inset-inline-start: 0;
+    width: 240px;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 6px;
+    padding: 20px 14px 18px;
+    border-top: none;
+    border-inline-end: 1px solid var(--border);
+    background: var(--surface);
+  }
+  .nav-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 10px 18px;
+    margin-bottom: 8px;
+    border-bottom: 1px solid var(--border);
+    cursor: pointer;
+  }
+  .nav-brand .uni-logo { width: 40px; height: 40px; font-size: 20px; flex-shrink: 0; }
+  .nav-brand b { display: block; font-size: 14px; line-height: 1.2; }
+  .nav-brand small { display: block; font-size: 11px; color: var(--text-2); }
+  .nav-foot {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    margin-top: auto;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+  }
+  .nav-foot img { height: 22px; width: auto; }
+  .nav-item {
+    flex-direction: row;
+    justify-content: flex-start;
+    gap: 12px;
+    padding: 12px 16px;
+    border-radius: 16px;
+    font-size: 14.5px;
+    transition: background .2s, color .2s;
+  }
+  .nav-item:hover { background: var(--surface-2); }
+  .nav-item .ico { width: 32px; height: 32px; font-size: 20px; border-radius: 10px; background: transparent; }
+  .nav-item.active { background: var(--accent-soft); color: var(--accent); }
+  .nav-item.active .ico { background: transparent; }
+  .nav-badge { top: 50%; transform: translateY(-50%); inset-inline-end: 14px; }
+
+  /* Offset main content when sidebar is visible */
+  .phone:has(.bottom-nav) .screen {
+    padding-inline-start: 240px;
+    padding-bottom: 40px;
+  }
+  .phone:has(.bottom-nav) .cart-bar {
+    inset-inline-start: calc(50% + 120px);
+    left: auto;
+    transform: translateX(-50%);
+  }
+  [dir="rtl"] .phone:has(.bottom-nav) .cart-bar {
+    transform: translateX(50%);
+  }
+
+  /* Constrain and center inner sections for a clean laptop reading width */
+  .top-bar, .pad, .promos, .chips, .h-scroll, .footer-note, .outlet-info, .sticky-tabs {
+    max-width: 1120px;
+    margin-inline: auto;
+    width: 100%;
+  }
+  .top-bar { padding: 20px 28px 14px; }
+  .pad { padding: 0 28px; }
+  .chips, .h-scroll { padding-inline: 28px; }
+
+  /* Show all 4 promo banners in a neat 4-column grid on laptop */
+  .promos {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+    padding: 4px 28px;
+    overflow: visible;
+  }
+  .promo { flex: none; min-height: 145px; }
+  .promo h4 { font-size: 16px; max-width: 78%; }
+  .promo .big { font-size: 52px; }
+  .dots { display: none; }
+
+  /* Outlet hero banner centered with rounded corners */
+  .hero {
+    max-width: 1064px;
+    margin: 20px auto 0;
+    border-radius: 28px;
+    height: 260px;
+    font-size: 104px;
+  }
+  .outlet-info { max-width: 1016px; margin: -42px auto 0; padding: 22px 26px; }
+  .outlet-info h2 { font-size: 26px; }
+  .photo-strip img { width: 96px; height: 96px; }
+
+  /* Floating outlets spaced nicely on wide laptop screens */
+  .fi-1 { left: 7%; } .fi-2 { left: 15%; } .fi-3 { left: 7%; } .fi-4 { left: 15%; }
+  .fi-5 { right: 7%; } .fi-6 { right: 15%; } .fi-7 { right: 7%; } .fi-8 { right: 15%; }
+}
+
+@media (min-width: 1320px) {
+  .menu-section, #results { grid-template-columns: repeat(3, 1fr); }
+}
