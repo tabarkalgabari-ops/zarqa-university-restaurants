@@ -427,9 +427,9 @@
       ],
     },
     {
-      id: 'kiosk', emoji: '🏪', color: '#34A853',
-      name: { ar: 'كشك الجامعة', en: 'Campus Kiosk' },
-      tagline: { ar: 'مشروبات ساخنة ومعجنات بأسعار طلابية', en: 'Hot drinks & pastries at student prices' },
+      id: 'kiosk', emoji: '🥐', color: '#34A853',
+      name: { ar: 'معجنات', en: 'Pastries' },
+      tagline: { ar: 'معجنات ومشروبات ساخنة بأسعار طلابية', en: 'Pastries & hot drinks at student prices' },
       location: { ar: 'الساحة الرئيسية', en: 'Main square' },
       hours: [7, 15], prep: 3, photos: ['menu04.jpg', 'menu05.jpg', 'menu27.jpg'],
       sections: [
