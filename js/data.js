@@ -34,9 +34,9 @@
   const OUTLETS = [
     {
       id: 'snack-corner', emoji: '🍔', color: '#EA4335',
-      name: { ar: 'كافتيريا السناكات', en: 'Snack Corner Cafeteria' },
+      name: { ar: 'كافتيريا الاقتصاد', en: 'Economics Cafeteria' },
       tagline: { ar: 'صاج وفرنسي، برجر، فرايز وسندويشات فطور', en: 'Saj & French bread, burgers, fries & breakfast' },
-      location: { ar: 'الكافتيريا الرئيسية', en: 'Main cafeteria' },
+      location: { ar: 'كلية الاقتصاد والعلوم الإدارية', en: 'Faculty of Economics' },
       hours: [7.5, 16], prep: 10, photos: ['menu00.jpg'],
       sections: [
         { ar: 'السناكات (صاج / فرنسي)', en: 'Snacks (Saj / French)', cat: 'sandwiches', emoji: '🌯', opt: 'sm', items: [
@@ -76,9 +76,9 @@
     },
     {
       id: 'chicken-house', emoji: '🌯', color: '#FBBC04',
-      name: { ar: 'بيت الساندويش', en: 'Sandwich House' },
+      name: { ar: 'كافتيريا المركزي', en: 'Central Cafeteria' },
       tagline: { ar: 'شيش طاووق، تندوري، زنجر وسندويشات أجبان', en: 'Shish tawook, tandoori, zinger & cheese sandwiches' },
-      location: { ar: 'ساحة الكليات', en: 'Faculties plaza' },
+      location: { ar: 'المبنى المركزي', en: 'Central building' },
       hours: [8, 16], prep: 10, photos: ['menu12.jpg'],
       sections: [
         { ar: 'سندويشات ووجبات', en: 'Sandwiches & Meals', cat: 'sandwiches', emoji: '🌯', opt: 'sm', items: [
