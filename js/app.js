@@ -108,6 +108,10 @@
         <span class="ico">${ic}</span>${t(k)}
         ${k === 'cart' && n ? `<span class="nav-badge">${n}</span>` : ''}
       </button>`).join('')}
+      <div class="nav-foot" data-act="about" role="button" tabindex="0">
+        <div class="nav-foot-logos">${logos(24)}</div>
+        <small>${t('gdgTag')}</small>
+      </div>
     </nav>`;
   }
 
@@ -231,21 +235,6 @@
 
     return `${statusBar()}
     <div class="screen with-nav fade-in" id="scr">
-      <div class="org-banner" data-act="about" role="button" tabindex="0">
-        <div class="org-inner">
-          <div class="org-logos">
-            <img class="logo-light" src="assets/logos/gdg_light.png" alt="GDG on Campus Zarqa University">
-            <img class="logo-dark" src="assets/logos/gdg_dark.png" alt="GDG on Campus Zarqa University">
-            <span class="org-sep" aria-hidden="true"></span>
-            <img class="logo-light" src="assets/logos/linkup_light.png" alt="Link Up Conference">
-            <img class="logo-dark" src="assets/logos/linkup_dark.png" alt="Link Up Conference">
-          </div>
-          <div class="org-text">
-            <b>${t('orgHeader')}</b>
-            <small>${t('orgSub')}</small>
-          </div>
-        </div>
-      </div>
       <div class="top-bar">
         <div class="greet"><small>${t('welcome')} 👋 ${esc(name)}</small><b>${t('hungry')}</b></div>
         <div class="top-actions">

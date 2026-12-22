@@ -633,10 +633,22 @@ mark { background: var(--yellow-soft); color: inherit; border-radius: 4px; paddi
     align-items: center;
     gap: 10px;
     margin-top: auto;
-    padding-top: 14px;
+    padding: 16px 10px 6px;
     border-top: 1px solid var(--border);
+    cursor: pointer;
+    border-radius: 14px;
+    transition: background .2s;
   }
-  .nav-foot img { height: 22px; width: auto; }
+  .nav-foot:hover { background: var(--surface-2); }
+  .nav-foot-logos {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+  }
+  .nav-foot img { height: 24px; max-width: 185px; width: auto; object-fit: contain; }
+  .nav-foot small { font-size: 11px; color: var(--text-2); text-align: center; }
   .nav-item {
     flex-direction: row;
     justify-content: flex-start;
